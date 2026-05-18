@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ===== Aurora Neon Theme - CSS Variables ===== */
+:root {
+  /* Dark theme (default) */
+  --bg-primary: #0A0E27;
+  --bg-secondary: #1A1A40;
+  --bg-tertiary: #16162a;
+  --text-primary: #E8E8F0;
+  --text-secondary: #A0A0C0;
+  --accent-primary: #00FF87;
+  --accent-secondary: #60EFFF;
+  --accent-tertiary: #7B2FBE;
+  --accent-pink: #FF6B9D;
+  --neon-glow: rgba(0, 255, 135, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.12);
+  --gradient-aurora: linear-gradient(135deg, #0A0E27 0%, #1A1A40 25%, #7B2FBE 50%, #00FF87 75%, #60EFFF 100%);
+  --gradient-neon: linear-gradient(135deg, #00FF87, #60EFFF);
+  --gradient-accent: linear-gradient(135deg, #7B2FBE, #FF6B9D);
+  --gradient-text: linear-gradient(90deg, #00FF87, #60EFFF, #7B2FBE);
+}
+
+[data-theme="light"] {
+  --bg-primary: #F8F9FE;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #EEF0F8;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --accent-primary: #00CC6A;
+  --accent-secondary: #00B8D4;
+  --accent-tertiary: #6A24B0;
+  --accent-pink: #E55A8A;
+  --neon-glow: rgba(0, 204, 106, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-accent: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-accent-pink: var(--accent-pink);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-text-secondary: var(--text-secondary);
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* ===== Base Styles ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Glassmorphism ===== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+.glass-nav {
+  background: rgba(10, 14, 39, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .glass-nav {
+  background: rgba(248, 249, 254, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(0px)) {
+  .glass {
+    background: rgba(26, 26, 64, 0.95);
+  }
+  [data-theme="light"] .glass {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* ===== Neon Effects ===== */
+.neon-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+
+.neon-glow-strong {
+  box-shadow: 0 0 40px var(--neon-glow), 0 0 80px rgba(0, 255, 135, 0.2);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-tertiary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(0, 255, 135, 0.3);
+  color: var(--text-primary);
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

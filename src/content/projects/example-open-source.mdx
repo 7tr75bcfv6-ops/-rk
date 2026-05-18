@@ -1,0 +1,33 @@
+---
+title: "LightDB - 轻量级嵌入式数据库"
+description: "零依赖、高性能的 JavaScript 嵌入式数据库引擎"
+date: "2025-04-15"
+tags: ["TypeScript", "Rust", "WASM", "Database"]
+category: "open-source"
+thumbnail: "/images/projects/lightdb-thumb.jpg"
+liveUrl: "https://example.com"
+repoUrl: "https://github.com/username/lightdb"
+featured: true
+---
+
+## 产品概述
+
+LightDB 是一个零依赖的嵌入式数据库引擎，核心使用 Rust 编译为 WebAssembly，提供接近原生 SQLite 的查询性能，同时保持极小的包体积（< 50KB）。
+
+## 核心功能
+
+- **SQL 查询支持**：兼容大部分 SQLite SQL 语法
+- **WASM 加速**：Rust 编译为 WASM，性能接近原生
+- **零配置**：无需服务器，浏览器和 Node.js 通用
+- **事务支持**：完整的 ACID 事务保证
+
+## 技术亮点
+
+核心存储引擎使用 Rust 编写，通过 wasm-bindgen 编译为 WebAssembly。查询解析器使用手写递归下降解析器，避免引入重量的第三方依赖。
+
+## 成果数据
+
+- GitHub Stars：1.2K+
+- NPM 周下载量：5000+
+- 包体积：48KB (gzipped)
+- 查询性能：10万条数据 < 50ms
