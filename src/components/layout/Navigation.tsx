@@ -36,7 +36,7 @@ export function Navigation() {
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           <Link href="/" className="neon-text text-xl font-bold tracking-tight">
-            Portfolio
+            RK Studio
           </Link>
 
           {/* Desktop Nav */}
@@ -45,7 +45,7 @@ export function Navigation() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-300"
+                className="rounded-full px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors duration-300 hover:bg-[rgba(255,255,255,0.06)] hover:text-[var(--accent-primary)]"
               >
                 {link.label}
               </Link>

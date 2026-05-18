@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description: '创意全栈开发者作品集 — 专注于构建高性能、沉浸式的 Web 体验',
   keywords: ['前端开发', 'React', 'Next.js', '3D', '作品集', '全栈开发'],
-  authors: [{ name: 'Your Name' }],
+  authors: [{ name: 'RK Studio' }],
   openGraph: {
     type: 'website',
     locale: 'zh_CN',

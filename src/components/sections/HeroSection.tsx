@@ -3,9 +3,11 @@
 import { useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import gsap from 'gsap'
-import { GitFork, Link2, Mail, ChevronDown } from 'lucide-react'
+import { GitFork, Link2, Mail, ChevronDown, Sparkles, Play, ArrowUpRight } from 'lucide-react'
 import { NeonButton } from '@/components/ui/NeonButton'
 import { MagneticButton } from '@/components/animations/MagneticButton'
+import { VisualBackdrop } from '@/components/ui/VisualBackdrop'
+import { visuals } from '@/lib/visuals'
 
 const HeroScene = dynamic(() => import('@/components/three/HeroScene'), {
   ssr: false,
@@ -65,33 +67,48 @@ export function HeroSection() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-screen overflow-hidden"
     >
+      <VisualBackdrop
+        src={visuals.heroScene}
+        priority
+        overlay="hero"
+        imageClassName="object-[70%_50%] opacity-80"
+      />
+
+      <div className="aurora-video-surface z-[1]" />
+      <div className="shader-grain z-[2]" />
+
       {/* 3D Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-[3] opacity-90">
         <HeroScene />
       </div>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[var(--bg-primary)]/80 via-transparent to-transparent pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(90deg,rgba(10,14,39,0.94)_0%,rgba(10,14,39,0.78)_38%,rgba(10,14,39,0.2)_68%,rgba(10,14,39,0.72)_100%)]" />
 
       {/* Content */}
-      <div ref={textRef} className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-        <div className="max-w-2xl">
-          <p className="hero-name neon-text text-5xl md:text-7xl lg:text-8xl font-extrabold leading-tight tracking-tight">
-            Your Name
+      <div ref={textRef} className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl items-center px-6 pb-20 pt-28">
+        <div className="max-w-3xl">
+          <div className="hero-cta mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(96,239,255,0.22)] bg-[rgba(255,255,255,0.06)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-secondary)] shadow-[0_0_30px_rgba(96,239,255,0.08)] backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5" />
+            Immersive Product Portfolio
+          </div>
+
+          <p className="hero-name neon-text text-5xl font-extrabold leading-none md:text-7xl lg:text-8xl">
+            Creative Developer
           </p>
-          <h1 className="hero-title text-2xl md:text-3xl lg:text-4xl font-semibold text-[var(--text-primary)] mt-4">
-            Creative Developer & Product Builder
+          <h1 className="hero-title mt-5 max-w-2xl text-2xl font-semibold leading-tight text-[var(--text-primary)] md:text-4xl">
+            把产品想法打磨成高性能、会呼吸的 Web 体验
           </h1>
-          <p className="hero-desc text-lg text-[var(--text-secondary)] mt-6 max-w-lg leading-relaxed">
-            热爱创造优秀的数字产品，专注于构建高性能、沉浸式的 Web 体验。
-            用代码将创意变为现实。
+          <p className="hero-desc mt-6 max-w-xl text-base leading-8 text-[var(--text-secondary)] md:text-lg">
+            以 Next.js、Three.js、动画系统和 AI 工具链构建持续迭代的软件作品集。
+            这里展示的不只是项目列表，而是每个产品从视觉、交互到工程质量的完整状态。
           </p>
 
-          <div className="hero-cta flex flex-wrap gap-4 mt-8">
+          <div className="hero-cta mt-9 flex flex-wrap gap-4">
             <MagneticButton>
               <NeonButton href="/#projects" variant="filled">
+                <ArrowUpRight className="h-4 w-4" />
                 查看作品
               </NeonButton>
             </MagneticButton>
@@ -102,7 +119,20 @@ export function HeroSection() {
             </MagneticButton>
           </div>
 
-          <div className="hero-social flex items-center gap-4 mt-10">
+          <div className="hero-cta mt-8 grid max-w-xl grid-cols-3 gap-3">
+            {[
+              ['10+', '产品构想'],
+              ['3D', '沉浸交互'],
+              ['SSG', '高速交付'],
+            ].map(([value, label]) => (
+              <div key={label} className="glass rounded-xl px-4 py-3">
+                <p className="text-xl font-bold text-[var(--text-primary)]">{value}</p>
+                <p className="text-xs text-[var(--text-secondary)]">{label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="hero-social mt-10 flex items-center gap-4">
             {[
               { icon: GitFork, href: 'https://github.com', label: 'GitHub' },
               { icon: Link2, href: 'https://linkedin.com', label: 'LinkedIn' },
@@ -121,11 +151,25 @@ export function HeroSection() {
             ))}
           </div>
         </div>
+
+        <div className="pointer-events-none absolute bottom-20 right-6 hidden w-[min(32vw,360px)] rounded-2xl border border-[rgba(96,239,255,0.18)] bg-[rgba(10,14,39,0.42)] p-4 shadow-[0_30px_90px_rgba(0,0,0,0.35),0_0_60px_rgba(0,255,135,0.08)] backdrop-blur-xl lg:block">
+          <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-secondary)]">
+            <span>Shader preview</span>
+            <span className="inline-flex items-center gap-1 text-[var(--accent-primary)]">
+              <Play className="h-3 w-3 fill-current" />
+              live
+            </span>
+          </div>
+          <div className="relative h-28 overflow-hidden rounded-xl bg-[var(--bg-secondary)]">
+            <VisualBackdrop src={visuals.shaderFrame} overlay="soft" imageClassName="opacity-95" />
+            <div className="aurora-video-surface opacity-80" />
+          </div>
+        </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
-        <ChevronDown className="w-6 h-6 text-[var(--text-secondary)]" />
+      <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 animate-bounce">
+        <ChevronDown className="h-6 w-6 text-[var(--text-secondary)]" />
       </div>
     </section>
   )

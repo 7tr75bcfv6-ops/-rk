@@ -4,7 +4,9 @@ import { useState, type FormEvent } from 'react'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { GlassCard } from '@/components/ui/GlassCard'
 import { NeonButton } from '@/components/ui/NeonButton'
+import { VisualBackdrop } from '@/components/ui/VisualBackdrop'
 import { ScrollReveal } from '@/components/animations/ScrollReveal'
+import { visuals } from '@/lib/visuals'
 import { Send, GitFork, Link2, Mail, MapPin } from 'lucide-react'
 
 export function ContactSection() {
@@ -20,17 +22,19 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
+    <section id="contact" className="relative overflow-hidden px-6 py-28">
+      <VisualBackdrop src={visuals.contactBackground} overlay="soft" imageClassName="object-[55%_48%] opacity-86" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_70%,rgba(0,255,135,0.12),transparent_24%)]" />
+      <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeading
           title="联系我"
-          subtitle="有项目想法或合作意向？随时联系我"
+          subtitle="有产品想法、外包项目或技术交流，直接把上下文发过来"
         />
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Contact Form */}
           <ScrollReveal direction="left">
-            <GlassCard className="!p-8">
+            <GlassCard className="!p-6 md:!p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2 text-[var(--text-secondary)]">
@@ -85,12 +89,22 @@ export function ContactSection() {
           {/* Contact Info */}
           <ScrollReveal direction="right">
             <div className="space-y-8">
-              <div>
-                <h3 className="text-xl font-semibold mb-4">让我们建立联系</h3>
-                <p className="text-[var(--text-secondary)] leading-relaxed">
+              <div className="glass p-7">
+                <h3 className="mb-4 text-2xl font-semibold">让我们建立联系</h3>
+                <p className="leading-8 text-[var(--text-secondary)]">
                   无论是项目合作、技术交流还是只是打个招呼，我都很乐意收到你的消息。
                   通常会在 24 小时内回复。
                 </p>
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-[rgba(255,255,255,0.05)] p-4">
+                    <p className="text-2xl font-bold text-[var(--accent-primary)]">24h</p>
+                    <p className="text-xs text-[var(--text-secondary)]">平均回复</p>
+                  </div>
+                  <div className="rounded-xl bg-[rgba(255,255,255,0.05)] p-4">
+                    <p className="text-2xl font-bold text-[var(--accent-secondary)]">Remote</p>
+                    <p className="text-xs text-[var(--text-secondary)]">协作友好</p>
+                  </div>
+                </div>
               </div>
 
               <div className="space-y-4">
@@ -100,9 +114,9 @@ export function ContactSection() {
                   { icon: Link2, label: 'LinkedIn', value: 'linkedin.com/in/username', href: 'https://linkedin.com' },
                   { icon: MapPin, label: '位置', value: '中国 · 远程办公', href: undefined },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-4 group">
-                    <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-[var(--accent-primary)] group-hover:shadow-[0_0_15px_rgba(0,255,135,0.2)] transition-shadow duration-300">
-                      <item.icon className="w-5 h-5" />
+                  <div key={item.label} className="group flex items-center gap-4">
+                    <div className="glass flex h-12 w-12 items-center justify-center rounded-xl text-[var(--accent-primary)] transition-shadow duration-300 group-hover:shadow-[0_0_15px_rgba(0,255,135,0.2)]">
+                      <item.icon className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-xs text-[var(--text-secondary)]">{item.label}</p>

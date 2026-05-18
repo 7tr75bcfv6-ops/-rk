@@ -1,12 +1,18 @@
+import { VisualBackdrop } from '@/components/ui/VisualBackdrop'
+import { visuals } from '@/lib/visuals'
+
 export default function Loading() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)]">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative w-16 h-16">
-          <div className="absolute inset-0 rounded-full border-2 border-[var(--glass-border)]" />
-          <div className="absolute inset-0 rounded-full border-2 border-t-[var(--accent-primary)] animate-spin" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--bg-primary)]">
+      <VisualBackdrop src={visuals.loading} overlay="section" imageClassName="opacity-55" />
+      <div className="relative z-10 flex flex-col items-center gap-5">
+        <div className="relative h-28 w-28">
+          <div className="loading-rings absolute inset-0 rounded-full" />
+          <div className="absolute inset-6 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(10,14,39,0.58)] backdrop-blur-md" />
         </div>
-        <p className="text-sm text-[var(--text-secondary)] animate-pulse">Loading...</p>
+        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--text-secondary)]">
+          Loading experience
+        </p>
       </div>
     </div>
   )

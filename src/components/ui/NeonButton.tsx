@@ -13,7 +13,7 @@ interface NeonButtonProps {
 }
 
 export function NeonButton({ children, variant = 'filled', href, onClick, className, type = 'button' }: NeonButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 font-semibold text-sm transition-all duration-400 hover:scale-105'
+  const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 font-semibold text-sm transition-all duration-[400ms] hover:scale-105'
 
   const variants = {
     filled: 'bg-gradient-to-r from-[#00FF87] to-[#60EFFF] text-[#0A0E27] shadow-[0_0_20px_rgba(0,255,135,0.4)] hover:shadow-[0_0_40px_rgba(0,255,135,0.6),0_0_80px_rgba(96,239,255,0.3)]',

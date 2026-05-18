@@ -13,7 +13,7 @@ export function GlassCard({ children, className, hoverEffect = false, glowColor 
   return (
     <div
       className={cn(
-        'glass p-6 transition-all duration-400',
+        'glass p-6 transition-all duration-[400ms]',
         hoverEffect && 'hover:-translate-y-2 cursor-pointer',
         className
       )}

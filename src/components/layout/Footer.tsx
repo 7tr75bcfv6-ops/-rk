@@ -11,13 +11,14 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative py-12 px-6">
+    <footer className="relative overflow-hidden px-6 py-12">
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(circle_at_50%_100%,rgba(0,255,135,0.1),transparent_42%)]" />
       {/* Glass separator line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[var(--glass-border)] to-transparent" />
 
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
         <p className="text-sm text-[var(--text-secondary)]">
-          © {new Date().getFullYear()} Portfolio. All rights reserved.
+          © {new Date().getFullYear()} RK Studio. Crafted with Next.js and WebGL.
         </p>
 
         <div className="flex items-center gap-4">
